@@ -12,7 +12,7 @@ const envSchema = z.object({
     .length(64, "TOKEN_ENCRYPTION_KEY must be 32 bytes hex (64 chars)"),
   META_APP_ID: z.string().min(1),
   META_APP_SECRET: z.string().min(1),
-  META_LOGIN_CONFIG_ID: z.string().min(1),
+  META_LOGIN_CONFIG_ID: z.string().optional().default(""),
   META_REDIRECT_URI: z.string().url(),
   META_GRAPH_VERSION: z.string().default("v21.0"),
   META_BUSINESS_PORTFOLIO_ID: z.string().optional(),
