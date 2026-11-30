@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
+// Force active live Render API origin without relying on stale dashboard env variables
+const activeRenderOrigin = "https://hyperprofile-api-p4a2.onrender.com";
 const apiOrigin =
-  process.env.API_ORIGIN ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://hyperprofile-api-p4a2.onrender.com";
+  process.env.API_ORIGIN?.includes("hyperprofile-api-p4a2")
+    ? process.env.API_ORIGIN
+    : activeRenderOrigin;
 
 const nextConfig: NextConfig = {
   async headers() {
