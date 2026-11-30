@@ -28,6 +28,8 @@ const envSchema = z.object({
   BREVO_SENDER_NAME: z.string().optional(),
   BREVO_SMTP_KEY: z.string().optional(),
   BREVO_SMTP_USER: z.string().optional(),
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().optional(),
   /** Zero-Cost Architecture: Cron Secret for Cloudflare Cron Triggers to /v1/jobs/* */
   CRON_SECRET: z.string().min(16).optional(),
   /** Background pollers enable flag: false by default in production to allow Neon Postgres sleep */

@@ -35,6 +35,10 @@ services:
         value: "17841453478293915"
       - key: META_BUSINESS_PORTFOLIO_ID
         value: "2654567394963774"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: "Hyperprofile <onboarding@resend.dev>"
       - key: PAUSE_AUTODM
         value: "false"
       - key: PAUSE_SIGNUPS

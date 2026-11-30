@@ -108,11 +108,11 @@ export function AuthPortal({ initialMode = "login" }: { initialMode?: "login" | 
       try {
         data = await res.json();
       } catch {
-        data = { message: "Server communication error." };
+        data = { message: res.statusText ? `Server error (${res.status}: ${res.statusText})` : "Server communication error." };
       }
 
       if (!res.ok) {
-        setError(data.message || "Could not send verification code.");
+        setError(data.message || `Could not send verification code (HTTP ${res.status}).`);
         return;
       }
 

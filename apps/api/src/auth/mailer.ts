@@ -185,38 +185,44 @@ export async function sendEmail(opts: MailOptions): Promise<MailResult> {
   }
 
   // 5. Ethereal Email Test Mailbox (Provides instant live viewable inbox link)
-  try {
-    const testAccount = await nodemailer.createTestAccount();
-    const testTransporter = nodemailer.createTransport({
-      host: testAccount.smtp.host,
-      port: testAccount.smtp.port,
-      secure: testAccount.smtp.secure,
-      auth: {
-        user: testAccount.user,
-        pass: testAccount.pass,
-      },
-    });
+  // Skip Ethereal in production unless explicitly configured to avoid long outbound SMTP timeouts on cloud platforms
+  if (process.env.NODE_ENV !== "production" || process.env.ENABLE_ETHEREAL === "true") {
+    try {
+      const testAccount = await nodemailer.createTestAccount();
+      const testTransporter = nodemailer.createTransport({
+        host: testAccount.smtp.host,
+        port: testAccount.smtp.port,
+        secure: testAccount.smtp.secure,
+        connectionTimeout: 4000,
+        greetingTimeout: 4000,
+        socketTimeout: 4000,
+        auth: {
+          user: testAccount.user,
+          pass: testAccount.pass,
+        },
+      });
 
-    const info = await testTransporter.sendMail({
-      from: `"Hyperprofile" <${testAccount.user}>`,
-      to,
-      subject,
-      html,
-      text: text || html.replace(/<[^>]+>/g, ""),
-    });
+      const info = await testTransporter.sendMail({
+        from: `"Hyperprofile" <${testAccount.user}>`,
+        to,
+        subject,
+        html,
+        text: text || html.replace(/<[^>]+>/g, ""),
+      });
 
-    const testUrl = nodemailer.getTestMessageUrl(info);
-    const previewUrl = typeof testUrl === "string" ? testUrl : undefined;
-    logger.info("email sent via ethereal test account", { to, subject, previewUrl });
+      const testUrl = nodemailer.getTestMessageUrl(info);
+      const previewUrl = typeof testUrl === "string" ? testUrl : undefined;
+      logger.info("email sent via ethereal test account", { to, subject, previewUrl });
 
-    return {
-      sent: true,
-      provider: "ethereal",
-      id: info.messageId,
-      ...(previewUrl ? { previewUrl } : {}),
-    };
-  } catch (err) {
-    logger.debug("ethereal test mailer skipped or unavailable", { err: String(err) });
+      return {
+        sent: true,
+        provider: "ethereal",
+        id: info.messageId,
+        ...(previewUrl ? { previewUrl } : {}),
+      };
+    } catch (err) {
+      logger.debug("ethereal test mailer skipped or unavailable", { err: String(err) });
+    }
   }
 
   // 6. Fallback Logger (Development / Preview without internet SMTP access)
