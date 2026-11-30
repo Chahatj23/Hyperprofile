@@ -133,7 +133,7 @@ export default function AutoDmPage() {
     connectedAccount: string;
     isHealthy: boolean;
   }>({
-    webhookUrl: "https://hyperprofile-api.onrender.com/webhooks/instagram",
+    webhookUrl: "https://hyperprofile-api-p4a2.onrender.com/webhooks/instagram",
     verifyToken: "vg0p4acutjrfdi62n8lko7mysh3q5x9w",
     connectedAccount: "",
     isHealthy: true,

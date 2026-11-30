@@ -588,7 +588,7 @@ app.get("/v1/ig/webhook-info", async (req) => {
 
   const webhookBase =
     process.env.TUNNEL_URL ||
-    (env.META_REDIRECT_URI ? new URL(env.META_REDIRECT_URI).origin : "https://hyperprofile-api.onrender.com");
+    (env.META_REDIRECT_URI ? new URL(env.META_REDIRECT_URI).origin : "https://hyperprofile-api-p4a2.onrender.com");
   return {
     webhookUrl: `${webhookBase}/webhooks/instagram`,
     verifyToken: env.META_WEBHOOK_VERIFY_TOKEN,

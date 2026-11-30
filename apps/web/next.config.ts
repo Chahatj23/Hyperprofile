@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const apiOrigin =
   process.env.API_ORIGIN ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://hyperprofile-api.onrender.com";
+  "https://hyperprofile-api-p4a2.onrender.com";
 
 const nextConfig: NextConfig = {
   async headers() {
